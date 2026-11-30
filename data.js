@@ -1,5 +1,5 @@
 window.DADOS = {
-    "atualizadoEm":  "24/11/2026 18:38",
+    "atualizadoEm":  "30/11/2026 16:05",
     "ano":  2026,
     "mediaAnualPlanilha":  {
                                "valor":  0.84855043945953035,
