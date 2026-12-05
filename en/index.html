@@ -21,6 +21,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="../data.js"></script>
+<script src="nomes-en.js"></script>
 <style>
   :root {
     --font: "Volvo Novum", "Volvo Novum 3.0", "Volvo Novum Medium", Inter, "Segoe UI", system-ui, sans-serif;
@@ -484,7 +485,7 @@
       <div class="sbox">
         <div class="sinput">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-          <input id="busca" type="text" placeholder="Search event (e.g. poker, truco, corrida, festa)…" autocomplete="off">
+          <input id="busca" type="text" placeholder="Search event (e.g. poker, truco, run, party)…" autocomplete="off">
         </div>
         <div class="results" id="results"></div>
       </div>
@@ -534,6 +535,9 @@
   const sitL = s => SIT_EN[s] || s;
   const CAT_EN = { 'SOCIAL': 'Social', 'ESPORTIVA': 'Sports', 'CULTURAL': 'Cultural' };
   const catL = c => CAT_EN[String(c || '').toUpperCase()] || cap(String(c || ''));
+  // Nomes das atividades em inglês (en/nomes-en.js, gerado de nomes-en.tsv); sem tradução, mostra o nome original
+  const nomeKey = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const evL = s => (window.NOMES_EN || {})[nomeKey(s)] || cap(String(s || ''));
   const COR = { 'Realizada': '#3fc495', 'Em andamento': '#79b4f2', 'Pendente': '#7d8fa8', 'Transferida': '#f2b84b', 'Cancelada': '#ef7a62' };
   const T = D.tarefas.map(t => ({ ...t, responsavel: t.responsavel || '(no owner)' }));
   const fmt = n => n.toLocaleString('en-US');
@@ -639,7 +643,7 @@
       <div><h4>By owner</h4>${dl(resps.map(r => [r, feitas.filter(t => t.responsavel === r).length]).filter(x => x[1]))}</div>
     </div>`;
   document.getElementById('cancDetail').innerHTML = `<h4>Cancelled or not held events</h4>
-    <ul class="list-sm">${canc.map(t => `<li>${esc(cap(t.evento))} <small>· ${MESES[t.mes - 1]}</small></li>`).join('')}</ul>`;
+    <ul class="list-sm">${canc.map(t => `<li>${esc(evL(t.evento))} <small>· ${MESES[t.mes - 1]}</small></li>`).join('')}</ul>`;
 
   // Lateral do mensal
   const realMes = MESES.map((_, i) => feitas.filter(t => t.mes === i + 1).length);
@@ -663,13 +667,13 @@
   const tagHTML = s => `<span class="tag-s" style="background:${SC[s][0]};color:${SC[s][1]}">${sitL(s)}</span>`;
   function renderFinder() {
     const q = fnorm(fText).trim();
-    const porTexto = T.map((t, i) => ({ t, i })).filter(({ t }) => !q || fnorm(t.evento).includes(q) || fnorm(t.responsavel).includes(q));
+    const porTexto = T.map((t, i) => ({ t, i })).filter(({ t }) => !q || fnorm(t.evento).includes(q) || fnorm(evL(t.evento)).includes(q) || fnorm(t.responsavel).includes(q));
     document.getElementById('fChips').innerHTML =
       `<button class="fchip${fSit ? '' : ' on'}" data-s="">All <b>${porTexto.length}</b></button>` +
       FSITS.map(s => `<button class="fchip${fSit === s ? ' on' : ''}" data-s="${s}"><i style="background:${FCOR[s]}"></i>${FPLURAL[s]} <b>${porTexto.filter(x => x.t.situacao === s).length}</b></button>`).join('');
     const rows = porTexto.filter(({ t }) => !fSit || t.situacao === fSit);
     document.getElementById('fList').innerHTML = rows.map(({ t, i }) => `<button class="fitem" data-i="${i}">
-        <span class="n" title="${esc(t.evento)}">${esc(cap(t.evento))}</span>${tagHTML(t.situacao)}
+        <span class="n" title="${esc(t.evento)}">${esc(evL(t.evento))}</span>${tagHTML(t.situacao)}
         <span class="m">${MESES_L[t.mes - 1]} · ${esc(t.responsavel)}${t.obs ? ' · <em>has note</em>' : ''}</span>
       </button>`).join('') || '<div class="fempty">No activities found</div>';
   }
@@ -679,7 +683,7 @@
     const motivoTitulo = t.situacao === 'Cancelada' ? 'Reason for cancellation' : t.situacao === 'Transferida' ? 'Reason for transfer' : 'Note';
     el.innerHTML = `<button class="fback" id="fBack">‹ Back</button>
       ${tagHTML(t.situacao)}
-      <h4>${esc(cap(t.evento))}</h4>
+      <h4>${esc(evL(t.evento))}</h4>
       <div class="fmeta">
         ${row('Month', MESES_L[t.mes - 1])}${row('Date', esc(dataEN(t.data)) || '—')}${row('Owner', esc(t.responsavel) || '—')}
         ${row('Category', esc(catL(t.categoria)) || '—')}${row('Participants', t.participantes != null ? fmt(t.participantes) : '—')}
@@ -708,7 +712,7 @@
   const top = [...comPart].sort((a, b) => b.participantes - a.participantes)[0];
   const mMax = partMes.indexOf(Math.max(...partMes));
   document.getElementById('partSub').textContent = `people across ${comPart.length} events with recorded participants`;
-  document.getElementById('hlTop').textContent = top ? cap(top.evento) : '—';
+  document.getElementById('hlTop').textContent = top ? evL(top.evento) : '—';
   document.getElementById('hlTopS').textContent = top ? `${fmt(top.participantes)} participants · ${MESES_L[top.mes - 1]}` : '';
   document.getElementById('hlMes').textContent = MESES_L[mMax];
   document.getElementById('hlMesS').textContent = `${fmt(partMes[mMax])} people served`;
@@ -719,11 +723,11 @@
   const SC = { 'Realizada': ['rgba(63,196,149,.18)', '#3fc495'], 'Cancelada': ['rgba(239,122,98,.18)', '#ef7a62'], 'Transferida': ['rgba(242,184,75,.18)', '#f2b84b'], 'Em andamento': ['rgba(121,180,242,.18)', '#79b4f2'], 'Pendente': ['rgba(255,255,255,.08)', '#a9bbd2'] };
   function busca(q) {
     q = norm(q).trim();
-    const rows = T.filter(t => !q || norm(t.evento).includes(q)).sort((a, b) => (b.participantes || 0) - (a.participantes || 0) || a.mes - b.mes);
+    const rows = T.filter(t => !q || norm(t.evento).includes(q) || norm(evL(t.evento)).includes(q)).sort((a, b) => (b.participantes || 0) - (a.participantes || 0) || a.mes - b.mes);
     document.getElementById('bPart').textContent = fmt(sumP(rows));
     document.getElementById('bInfo').textContent = `participants in ${rows.length} event${rows.length === 1 ? '' : 's'}${q ? '' : ' (all)'}`;
     document.getElementById('results').innerHTML = rows.map(t => `<div class="res">
-      <span class="ev" title="${esc(t.evento)}">${esc(cap(t.evento))}</span>
+      <span class="ev" title="${esc(t.evento)}">${esc(evL(t.evento))}</span>
       <span class="m">${MESES_L[t.mes - 1]}</span>
       <span class="tag-s" style="background:${SC[t.situacao][0]};color:${SC[t.situacao][1]}">${sitL(t.situacao)}</span>
       <span class="q">${t.participantes != null ? fmt(t.participantes) : '—'}</span></div>`).join('')
@@ -748,7 +752,7 @@
     return `<h5>${MESES_L[i]}</h5>
       <div class="nums"><span><b>${g.length}</b>proposed</span><span><b style="color:#1f8a63">${f.length}</b>completed</span><span><b style="color:#c8553d">${g.filter(t => t.situacao === 'Cancelada').length}</b>cancelled</span></div>
       <div class="who"><div class="t">Who did it</div>${ppl.length ? ppl.map(p => `<div class="p"><b>${esc(p.r)}</b><span class="n">${p.ev.length}</span>
-        <small>${p.ev.slice(0, 3).map(t => esc(cap(t.evento))).join(' · ')}${p.ev.length > 3 ? ` · +${p.ev.length - 3}` : ''}</small></div>`).join('') : '<div class="p"><small>No activities completed yet</small></div>'}</div>`;
+        <small>${p.ev.slice(0, 3).map(t => esc(evL(t.evento))).join(' · ')}${p.ev.length > 3 ? ` · +${p.ev.length - 3}` : ''}</small></div>`).join('') : '<div class="p"><small>No activities completed yet</small></div>'}</div>`;
   }
   function externalTip(ctx) {
     const { chart, tooltip } = ctx;
@@ -873,7 +877,7 @@
             callbacks: {
               label: c => ` Attendance: ${fmt(c.parsed.x)}`,
               afterLabel: c => ` Year-to-date: ${fmt(cum[c.dataIndex])}`,
-              footer: items => { const ev = topEventos(items[0].dataIndex); return ev.length ? ['', 'Largest events:', ...ev.map(t => `• ${cap(t.evento)}: ${fmt(t.participantes)}`)] : []; }
+              footer: items => { const ev = topEventos(items[0].dataIndex); return ev.length ? ['', 'Largest events:', ...ev.map(t => `• ${evL(t.evento)}: ${fmt(t.participantes)}`)] : []; }
             } } },
           scales: {
             x: { display: false, beginAtZero: true, suggestedMax: maxV * 1.22 },
@@ -903,7 +907,7 @@
           callbacks: {
             label: c => ` ${c.dataset.label}: ${fmt(c.parsed.y)}`,
             footer: items => { const i = items[0].dataIndex; const ev = T.filter(t => t.mes === i + 1 && t.participantes > 0).sort((a, b) => b.participantes - a.participantes).slice(0, 3);
-              return ev.length ? ['', 'Largest events:', ...ev.map(t => `• ${cap(t.evento)}: ${fmt(t.participantes)}`)] : []; }
+              return ev.length ? ['', 'Largest events:', ...ev.map(t => `• ${evL(t.evento)}: ${fmt(t.participantes)}`)] : []; }
           } } },
         scales: {
           x: { grid: { display: false }, ticks: { color: '#dbe9f8', maxRotation: 0, autoSkip: false, font: { size: M ? 10 : 16, weight: 600 } } },

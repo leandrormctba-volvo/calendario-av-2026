@@ -21,3 +21,32 @@ $destDir = Join-Path $raiz 'en'
 if (-not (Test-Path $destDir)) { New-Item -ItemType Directory $destDir | Out-Null }
 [IO.File]::WriteAllText((Join-Path $destDir 'index.html'), $html, $utf8)
 Write-Host "OK: en/index.html gerado ($($pares.Count) traducoes, $($falhas.Count) falha(s))"
+
+# ---- Nomes das atividades em ingles (nomes-en.tsv -> en/nomes-en.js) ----
+# Chave normalizada igual a do navegador: minusculas, sem acentos, espacos simples.
+function Normalizar([string]$s) {
+    $d = $s.Normalize([Text.NormalizationForm]::FormD)
+    $sb = New-Object Text.StringBuilder
+    foreach ($ch in $d.ToCharArray()) {
+        if ([Globalization.CharUnicodeInfo]::GetUnicodeCategory($ch) -ne [Globalization.UnicodeCategory]::NonSpacingMark) { [void]$sb.Append($ch) }
+    }
+    return (($sb.ToString().ToLowerInvariant()) -replace '\s+', ' ').Trim()
+}
+$mapa = [ordered]@{}
+$linhas = [IO.File]::ReadAllLines((Join-Path $raiz 'nomes-en.tsv'), $utf8) | Select-Object -Skip 1
+foreach ($l in $linhas) {
+    if (-not $l.Trim()) { continue }
+    $c = $l -split "`t"
+    if ($c.Count -ge 2 -and $c[1].Trim()) { $mapa[(Normalizar $c[0])] = $c[1].Trim() }
+}
+$js = 'window.NOMES_EN = ' + ($mapa | ConvertTo-Json -Compress) + ";`n"
+[IO.File]::WriteAllText((Join-Path $destDir 'nomes-en.js'), $js, $utf8)
+Write-Host "OK: en/nomes-en.js gerado ($($mapa.Count) nomes)"
+
+# Avisa se alguma atividade da planilha ainda nao tem nome em ingles
+$dadosTxt = [IO.File]::ReadAllText((Join-Path $raiz 'data.js'), $utf8) -replace '^window.DADOS = ', '' -replace ';\s*$', ''
+$faltando = ($dadosTxt | ConvertFrom-Json).tarefas | ForEach-Object { $_.evento.Trim() } | Sort-Object -Unique | Where-Object { -not $mapa.Contains((Normalizar $_)) }
+if ($faltando) {
+    Write-Host "ATENCAO: $(@($faltando).Count) atividade(s) sem nome em ingles (adicione em nomes-en.tsv):" -ForegroundColor Yellow
+    $faltando | ForEach-Object { Write-Host "  - $_" }
+} else { Write-Host "OK: todas as atividades tem nome em ingles" }

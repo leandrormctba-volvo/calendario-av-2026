@@ -13,7 +13,7 @@
 ["<meta property=\"og:url\" content=\"https://leandrormctba-volvo.github.io/calendario-av-2026/\">", "<meta property=\"og:url\" content=\"https://leandrormctba-volvo.github.io/calendario-av-2026/en/\">"],
 ["content=\"https://leandrormctba-volvo.github.io/calendario-av-2026/preview.png\"", "content=\"https://leandrormctba-volvo.github.io/calendario-av-2026/preview-en.png\""],
 ["<meta property=\"og:locale\" content=\"pt_BR\">", "<meta property=\"og:locale\" content=\"en_US\">"],
-["<script src=\"data.js\"></script>", "<script src=\"../data.js\"></script>"],
+["<script src=\"data.js\"></script>", "<script src=\"../data.js\"></script>\n<script src=\"nomes-en.js\"></script>"],
 
 ["<div id=\"intro\" title=\"Clique para pular\"><img src=\"assets/logo-associacao-volvo-branca.png\"", "<div id=\"intro\" title=\"Click to skip\"><img src=\"../assets/logo-associacao-volvo-branca.png\""],
 ["title=\"Ver em tela cheia (F)\">", "title=\"Full screen (F)\">"],
@@ -62,7 +62,7 @@
 ["<div class=\"eyebrow anim\" style=\"--d:0\">Resumo</div>", "<div class=\"eyebrow anim\" style=\"--d:0\">Summary</div>"],
 [">Resumo por responsável</h2>", ">Summary by owner</h2>"],
 ["<th>Responsável</th><th class=\"n\">Tarefas</th><th class=\"n\">Realizadas</th><th class=\"n\">Canceladas</th><th>% feito</th><th class=\"n\">Atendimentos</th>", "<th>Owner</th><th class=\"n\">Activities</th><th class=\"n\">Completed</th><th class=\"n\">Cancelled</th><th>% done</th><th class=\"n\">Attendance</th>"],
-["placeholder=\"Pesquisar evento (ex.: poker, truco, corrida, festa)…\"", "placeholder=\"Search event (e.g. poker, truco, corrida, festa)…\""],
+["placeholder=\"Pesquisar evento (ex.: poker, truco, corrida, festa)…\"", "placeholder=\"Search event (e.g. poker, truco, run, party)…\""],
 ["<span id=\"bInfo\">participantes</span>", "<span id=\"bInfo\">participants</span>"],
 
 ["data-title=\"Atendimentos\"", "data-title=\"Attendance\""],
@@ -80,7 +80,7 @@
 ["Arquivo data.js não encontrado. Rode atualizar-dados.ps1.", "data.js file not found. Run atualizar-dados.ps1."],
 ["const MESES = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];", "const MESES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];"],
 ["const MESES_L = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];", "const MESES_L = ['January','February','March','April','May','June','July','August','September','October','November','December'];"],
-["const SITS = ['Realizada','Em andamento','Pendente','Transferida','Cancelada'];", "const SITS = ['Realizada','Em andamento','Pendente','Transferida','Cancelada'];\n  // Situações vêm da planilha em português; aqui só traduzimos o que aparece na tela\n  const SIT_EN = { 'Realizada': 'Completed', 'Em andamento': 'In progress', 'Pendente': 'Pending', 'Transferida': 'Transferred', 'Cancelada': 'Cancelled' };\n  const sitL = s => SIT_EN[s] || s;\n  const CAT_EN = { 'SOCIAL': 'Social', 'ESPORTIVA': 'Sports', 'CULTURAL': 'Cultural' };\n  const catL = c => CAT_EN[String(c || '').toUpperCase()] || cap(String(c || ''));"],
+["const SITS = ['Realizada','Em andamento','Pendente','Transferida','Cancelada'];", "const SITS = ['Realizada','Em andamento','Pendente','Transferida','Cancelada'];\n  // Situações vêm da planilha em português; aqui só traduzimos o que aparece na tela\n  const SIT_EN = { 'Realizada': 'Completed', 'Em andamento': 'In progress', 'Pendente': 'Pending', 'Transferida': 'Transferred', 'Cancelada': 'Cancelled' };\n  const sitL = s => SIT_EN[s] || s;\n  const CAT_EN = { 'SOCIAL': 'Social', 'ESPORTIVA': 'Sports', 'CULTURAL': 'Cultural' };\n  const catL = c => CAT_EN[String(c || '').toUpperCase()] || cap(String(c || ''));\n  // Nomes das atividades em inglês (en/nomes-en.js, gerado de nomes-en.tsv); sem tradução, mostra o nome original\n  const nomeKey = s => String(s || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/\\s+/g, ' ').trim();\n  const evL = s => (window.NOMES_EN || {})[nomeKey(s)] || cap(String(s || ''));"],
 ["'(sem responsável)'", "'(no owner)'"],
 ["const fmt = n => n.toLocaleString('pt-BR');", "const fmt = n => n.toLocaleString('en-US');"],
 ["const pct = (a, b) => pctN(a, b).toLocaleString('pt-BR');", "const pct = (a, b) => pctN(a, b).toLocaleString('en-US');"],
@@ -139,5 +139,10 @@
 ["pdf.save(`Calendario-Atividades-${D.ano}-AV.pdf`);", "pdf.save(`Activity-Calendar-${D.ano}-AV.pdf`);"],
 ["'Não foi possível gerar o PDF. Tente novamente.'", "'Could not generate the PDF. Please try again.'"],
 ["(on ? 'Sair da tela cheia' : 'Tela cheia')", "(on ? 'Exit full screen' : 'Full screen')"],
-["on ? 'Sair da tela cheia (Esc)' : 'Ver em tela cheia (F)'", "on ? 'Exit full screen (Esc)' : 'Full screen (F)'"]
+["on ? 'Sair da tela cheia (Esc)' : 'Ver em tela cheia (F)'", "on ? 'Exit full screen (Esc)' : 'Full screen (F)'"],
+
+["!q || fnorm(t.evento).includes(q) || fnorm(t.responsavel).includes(q)", "!q || fnorm(t.evento).includes(q) || fnorm(evL(t.evento)).includes(q) || fnorm(t.responsavel).includes(q)"],
+["T.filter(t => !q || norm(t.evento).includes(q))", "T.filter(t => !q || norm(t.evento).includes(q) || norm(evL(t.evento)).includes(q))"],
+["cap(t.evento)", "evL(t.evento)"],
+["cap(top.evento)", "evL(top.evento)"]
 ]
