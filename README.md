@@ -2,7 +2,11 @@
 
 Dashboard dos eventos do calendário 2026, gerado a partir da planilha **Kanban calendário** (aba *Responsabilidades*).
 
-🔗 **Dashboard online:** https://leandrormctba-volvo.github.io/calendario-av-2026/
+🔗 **Dashboard online (português):** https://leandrormctba-volvo.github.io/calendario-av-2026/
+🔗 **Dashboard online (English):** https://leandrormctba-volvo.github.io/calendario-av-2026/en/
+
+### Versão em inglês
+A versão em inglês (`en/index.html`) é gerada a partir da versão em português pelo script `gerar-ingles.ps1`, usando as traduções de `traducoes-en.json`. Ela usa os mesmos dados (`data.js`) e a mesma logo, então atualizar a planilha atualiza as duas. **Sempre que o `index.html` mudar, rode `.\gerar-ingles.ps1`** (o script avisa se algum texto novo ficou sem tradução). Nomes de eventos e observações vêm da planilha e continuam em português.
 
 ## A apresentação (7 slides)
 
