@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Activity Calendar 2026 AV</title>
-<meta name="description" content="Results of the AV 2026 Activity Calendar — Associação Volvo.">
+<title>2026 Activity Calendar – Volvo Association</title>
+<meta name="description" content="Results of the Volvo Association 2026 activity calendar.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Associação Volvo">
-<meta property="og:title" content="AV 2026 Activity Calendar — Results">
-<meta property="og:description" content="Proposed and completed activities, organizers and attendance for the year — Associação Volvo.">
+<meta property="og:site_name" content="Volvo Association">
+<meta property="og:title" content="2026 Activity Calendar – Results">
+<meta property="og:description" content="Planned and completed activities, organizers and attendance in 2026 – Volvo Association.">
 <meta property="og:url" content="https://leandrormctba-volvo.github.io/calendario-av-2026/en/">
 <meta property="og:image" content="https://leandrormctba-volvo.github.io/calendario-av-2026/preview-en.png">
 <meta property="og:image:width" content="1200">
@@ -353,14 +353,14 @@
 </style>
 </head>
 <body>
-<div id="intro" title="Click to skip"><img src="../assets/logo-associacao-volvo-branca.png" alt="Associação Volvo"><div class="bar"></div></div>
+<div id="intro" title="Click to skip"><img src="../assets/logo-volvo-association-white.png" alt="Volvo Association"><div class="bar"></div></div>
 <div class="progress" id="progress"></div>
 <div class="acoes-topo">
 <button class="pdf-btn" id="telaBtn" title="Full screen (F)">
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
   <span>Full screen</span>
 </button>
-<button class="pdf-btn" id="pdfBtn" title="Download the presentation as PDF">
+<button class="pdf-btn" id="pdfBtn" title="Download as PDF">
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
   <span>Download PDF</span>
 </button>
@@ -378,30 +378,30 @@
   </section>
 
   <!-- 2. Capa / resumo -->
-  <section class="slide" data-title="Year summary">
+  <section class="slide" data-title="Highlights">
     <div class="deco a"></div><div class="deco b"></div><div class="deco c"></div>
     <div class="cover">
-      <h1 class="anim" style="--d:1">Activity Calendar<span class="yr">2026 AV</span></h1>
+      <h1 class="anim" style="--d:1">Activity Calendar<span class="yr">2026</span></h1>
       <p class="lead anim" style="--d:2" id="coverLead"></p>
       <div class="chips anim" style="--d:3">
-        <div class="chip"><b data-count="prop">0</b><span>proposed activities</span></div>
+        <div class="chip"><b data-count="prop">0</b><span>planned activities</span></div>
         <div class="chip"><b data-count="feita">0</b><span>completed</span></div>
-        <div class="chip chip-pct" title="Average of each month's completion %, same as the spreadsheet"><b id="coverPct">0%</b><span>average completion rate</span><div class="mini"><span id="coverBar"></span></div></div>
+        <div class="chip chip-pct" title="Average of the monthly completion rates"><b id="coverPct">0%</b><span>average completion rate</span><div class="mini"><span id="coverBar"></span></div></div>
         <div class="chip"><b data-count="part">0</b><span>attendees</span></div>
       </div>
-      <div class="nav-hint anim" style="--d:4"><span class="hint">Use the ← → arrow keys or the buttons below to navigate</span></div>
+      <div class="nav-hint anim" style="--d:4"><span class="hint">Use the ← → keys or the buttons below to navigate</span></div>
     </div>
   </section>
 
   <!-- 2. Números -->
-  <section class="slide" data-title="Numbers">
+  <section class="slide" data-title="Overview">
     <div class="eyebrow anim" style="--d:0">Year overview</div>
-    <h2 class="title anim" style="--d:1">2026 in numbers</h2>
+    <h2 class="title anim" style="--d:1">2026 at a glance</h2>
     <div class="kgrid">
       <div class="box anim" style="--d:2" tabindex="0">
-        <span class="more-hint">hover ▸ details</span>
+        <span class="more-hint">hover for details</span>
         <div class="face">
-          <div class="lbl">Proposed activities</div>
+          <div class="lbl">Planned activities</div>
           <div class="big" data-count="prop">0</div>
           <div class="row" id="propPills"></div>
         </div>
@@ -420,7 +420,7 @@
         <div class="box canc anim" style="--d:4" tabindex="0">
           <span class="more-hint">details</span>
           <div class="face">
-            <div class="lbl">Cancelled / not held</div>
+            <div class="lbl">Cancelled</div>
             <div style="display:flex;align-items:baseline"><div class="mid" data-count="canc">0</div><span class="pct" id="cancPct"></span></div>
             <div class="meter"><span id="cancMeter" style="background:var(--canc)"></span></div>
           </div>
@@ -444,40 +444,40 @@
         <div class="stat"><span>Completed</span><b id="sFeita" style="color:var(--feita)"></b></div>
         <div class="stat"><span>Cancelled</span><b id="sCanc" style="color:var(--canc)"></b></div>
         <div class="stat"><span>Rescheduled</span><b id="sTransf" style="color:var(--transf)"></b></div>
-        <div class="stat"><span>To do / in progress</span><b id="sPend"></b></div>
-        <div class="stat"><span>Best month (completed)</span><b id="sBest"></b></div>
+        <div class="stat"><span>Open</span><b id="sPend"></b></div>
+        <div class="stat"><span>Best month</span><b id="sBest"></b></div>
       </div>
     </div>
-    <div class="foot"><span class="hint">Hover over a month to see what was done and by whom</span></div>
+    <div class="foot"><span class="hint">Hover over a month to see what was completed and by whom</span></div>
   </section>
 
   <!-- 4. Responsáveis -->
   <section class="slide" data-title="Organizers">
-    <div class="eyebrow anim" style="--d:0">Who makes it happen</div>
-    <h2 class="title anim" style="--d:1">Activity organizers</h2>
+    <div class="eyebrow anim" style="--d:0">Organizers</div>
+    <h2 class="title anim" style="--d:1">Activities by organizer</h2>
     <div class="split wide">
       <div class="panel anim" style="--d:2"><div class="chartbox"><canvas id="chResp"></canvas></div></div>
       <div class="panel finder anim" style="--d:3">
-        <h3>Find activities</h3>
+        <h3>Find an activity</h3>
         <div class="sinput sm">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-          <input id="fBusca" type="text" placeholder="Activity or organizer name…" autocomplete="off">
+          <input id="fBusca" type="text" placeholder="Search by activity or organizer…" autocomplete="off">
         </div>
         <div class="fchips" id="fChips"></div>
         <div class="flist" id="fList"></div>
         <div class="fdetail" id="fDetail" aria-live="polite"></div>
       </div>
     </div>
-    <div class="foot"><span class="hint">Hover over the bars · Click an activity to see the reason</span></div>
+    <div class="foot"><span class="hint">Hover over the bars for details · Click an activity to see the reason</span></div>
   </section>
 
   <!-- 5. Resumo por responsável + pesquisa -->
-  <section class="slide" data-title="Summary and search">
+  <section class="slide" data-title="Summary by organizer">
     <div class="eyebrow anim" style="--d:0">Summary</div>
     <h2 class="title anim" style="--d:1;margin-bottom:24px">Summary by organizer</h2>
     <div class="panel anim" style="--d:2;padding:10px 18px">
       <table>
-        <thead><tr><th>Organizer</th><th class="n">Activities</th><th class="n">Completed</th><th class="n">Cancelled</th><th>% done</th><th class="n">Attendance</th></tr></thead>
+        <thead><tr><th>Organizer</th><th class="n">Activities</th><th class="n">Completed</th><th class="n">Cancelled</th><th>% completed</th><th class="n">Attendance</th></tr></thead>
         <tbody id="tResp"></tbody>
       </table>
     </div>
@@ -485,11 +485,11 @@
       <div class="sbox">
         <div class="sinput">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-          <input id="busca" type="text" placeholder="Search event (e.g. poker, truco, run, party)…" autocomplete="off">
+          <input id="busca" type="text" placeholder="Search events (e.g. poker, truco, run, party)…" autocomplete="off">
         </div>
         <div class="results" id="results"></div>
       </div>
-      <div class="total"><b id="bPart">0</b><span id="bInfo">participants</span></div>
+      <div class="total"><b id="bPart">0</b><span id="bInfo">attendees</span></div>
     </div>
   </section>
 
@@ -500,15 +500,15 @@
     <div class="split">
       <div class="panel anim" style="--d:2"><div class="chartbox"><canvas id="chPart"></canvas></div></div>
       <div class="panel side anim" style="--d:3">
-        <h3>Total attendance this year</h3>
+        <h3>Total attendance in 2026</h3>
         <div class="hero-num" data-count="part">0</div>
         <span style="color:var(--muted);font-size:15px;margin-top:-8px" id="partSub"></span>
         <div class="hl"><small>Largest event</small><b id="hlTop"></b><span id="hlTopS"></span></div>
         <div class="hl"><small>Busiest month</small><b id="hlMes"></b><span id="hlMesS"></span></div>
-        <div class="hl"><small>Average per event</small><b id="hlMed"></b><span>participants</span></div>
+        <div class="hl"><small>Average per event</small><b id="hlMed"></b><span>attendees</span></div>
       </div>
     </div>
-    <div class="foot"><span class="hint">Bars: monthly attendance · Line: year-to-date total</span></div>
+    <div class="foot"><span class="hint">Bars: monthly attendance · Line: cumulative total</span></div>
   </section>
 
 </div></div>
@@ -524,7 +524,7 @@
 <script>
 (() => {
   const D = window.DADOS;
-  if (!D) { document.body.innerHTML = '<p style="padding:40px">data.js file not found. Run atualizar-dados.ps1.</p>'; return; }
+  if (!D) { document.body.innerHTML = '<p style="padding:40px">Data file (data.js) not found.</p>'; return; }
 
   // ---------- Dados ----------
   const MESES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -617,19 +617,19 @@
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(drawCalendarBg);
 
   slides.forEach((s, i) => {
-    s.insertAdjacentHTML('afterbegin', `<div class="brand${i === 0 ? ' lg' : ''}"><img src="../assets/logo-associacao-volvo-branca.png" alt="Associação Volvo"></div>`);
+    s.insertAdjacentHTML('afterbegin', `<div class="brand${i === 0 ? ' lg' : ''}"><img src="../assets/logo-volvo-association-white.png" alt="Volvo Association"></div>`);
     s.insertAdjacentHTML('beforeend', `<div class="pageno">${String(i + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}</div>`);
   });
 
   // ---------- Conteúdo estático ----------
-  const dataEN = s => { const t = String(s || '').trim(); const p = t.split(' ')[0].split('/'); if (p.length === 3 && !t.includes(' ')) return `${MESES_L[+p[1] - 1]} ${+p[0]}, ${p[2]}`; if (p.length === 3) return `${MESES_L[+p[1] - 1]} ${+p[0]}, ${p[2]}`; const m = /^(\d{1,2})\s*(?:e|a|A)\s*(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?$/.exec(t); if (m) return `${MESES_L[+m[3] - 1]} ${+m[1]}${/\se\s/.test(t) ? ' & ' : '–'}${+m[2]}${m[4] ? ', ' + m[4] : ''}`; const a = /^(\d{1,2})\/(\w{3})$/.exec(t); const ab = { jan: 0, fev: 1, mar: 2, abr: 3, mai: 4, jun: 5, jul: 6, ago: 7, set: 8, out: 9, nov: 10, dez: 11 }; if (a && ab[a[2].toLowerCase()] !== undefined) return `${MESES_L[ab[a[2].toLowerCase()]]} ${+a[1]}`; return t; };
+  const dataEN = s => { const t = String(s || '').trim(); const p = t.split(' ')[0].split('/'); if (p.length === 3) return `${MESES_L[+p[1] - 1]} ${+p[0]}, ${p[2]}`; const m = /^(\d{1,2})\s*(?:e|a|A)\s*(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?$/.exec(t); if (m) return `${MESES_L[+m[3] - 1]} ${+m[1]}${/\se\s/.test(t) ? ' and ' : '–'}${+m[2]}${m[4] ? ', ' + m[4] : ''}`; const a = /^(\d{1,2})\/(\w{3})$/.exec(t); const ab = { jan: 0, fev: 1, mar: 2, abr: 3, mai: 4, jun: 5, jul: 6, ago: 7, set: 8, out: 9, nov: 10, dez: 11 }; if (a && ab[a[2].toLowerCase()] !== undefined) return `${MESES_L[ab[a[2].toLowerCase()]]} ${+a[1]}`; return t; };
   document.getElementById('coverLead').textContent =
-    `Results of the sports and social activities organized by Associação Volvo, the Volvo employees' association in Curitiba, Brazil — January to ${MESES_L[Math.max(mesAtual, 1) - 1]} ${D.ano}. Data as of ${dataEN(D.atualizadoEm)}.`;
+    `Sports and social activities run by the Volvo Association (AV), January–${MESES_L[Math.max(mesAtual, 1) - 1]} ${D.ano}. Data as of ${dataEN(D.atualizadoEm)}.`;
 
   document.getElementById('propPills').innerHTML =
-    `<span class="pill"><i style="background:var(--pend)"></i>${K.afazer} to do</span>
+    `<span class="pill"><i style="background:var(--pend)"></i>${K.afazer} open</span>
      <span class="pill"><i style="background:var(--transf)"></i>${K.transf} rescheduled</span>
-     <span class="pill"><i style="background:var(--prop)"></i>${K.prop} proposed</span>`;
+     <span class="pill"><i style="background:var(--prop)"></i>${K.prop} planned</span>`;
   const dl = rows => `<div class="dl">${rows.map(([k, v]) => `<span class="k">${k}</span><span class="v">${v}</span>`).join('')}</div>`;
   document.getElementById('propDetail').innerHTML = `
     <div class="cols">
@@ -637,14 +637,14 @@
       <div><h4>By category</h4>${dl(cats.map(c => [catL(c), T.filter(t => t.categoria === c).length]))}
         <h4 style="margin-top:26px">By organizer</h4>${dl(resps.map(r => [r, T.filter(t => t.responsavel === r).length]))}</div>
     </div>`;
-  document.getElementById('feitaPct').innerHTML = `${EXEC_TXT()} <small>average completion</small>`;
+  document.getElementById('feitaPct').innerHTML = `${EXEC_TXT()} <small>average completion rate</small>`;
   document.getElementById('cancPct').textContent = `${pct(K.canc, K.prop)}%`;
   document.getElementById('feitaDetail').innerHTML = `
     <div class="cols">
       <div><h4>By category</h4>${dl(cats.map(c => [catL(c), feitas.filter(t => t.categoria === c).length]))}</div>
       <div><h4>By organizer</h4>${dl(resps.map(r => [r, feitas.filter(t => t.responsavel === r).length]).filter(x => x[1]))}</div>
     </div>`;
-  document.getElementById('cancDetail').innerHTML = `<h4>Cancelled or not held events</h4>
+  document.getElementById('cancDetail').innerHTML = `<h4>Cancelled activities</h4>
     <ul class="list-sm">${canc.map(t => `<li>${esc(evL(t.evento))} <small>· ${MESES[t.mes - 1]}</small></li>`).join('')}</ul>`;
 
   // Lateral do mensal
@@ -675,8 +675,8 @@
       FSITS.map(s => `<button class="fchip${fSit === s ? ' on' : ''}" data-s="${s}"><i style="background:${FCOR[s]}"></i>${FPLURAL[s]} <b>${porTexto.filter(x => x.t.situacao === s).length}</b></button>`).join('');
     const rows = porTexto.filter(({ t }) => !fSit || t.situacao === fSit);
     document.getElementById('fList').innerHTML = rows.map(({ t, i }) => `<button class="fitem" data-i="${i}">
-        <span class="n" title="${esc(t.evento)}">${esc(evL(t.evento))}</span>${tagHTML(t.situacao)}
-        <span class="m">${MESES_L[t.mes - 1]} · ${esc(t.responsavel)}${obsL(t.obs) ? ' · <em>has a note</em>' : ''}</span>
+        <span class="n" title="${esc(evL(t.evento))}">${esc(evL(t.evento))}</span>${tagHTML(t.situacao)}
+        <span class="m">${MESES_L[t.mes - 1]} · ${esc(t.responsavel)}${obsL(t.obs) ? ' · <em>note</em>' : ''}</span>
       </button>`).join('') || '<div class="fempty">No activities found</div>';
   }
   function showDetail(i) {
@@ -688,9 +688,9 @@
       <h4>${esc(evL(t.evento))}</h4>
       <div class="fmeta">
         ${row('Month', MESES_L[t.mes - 1])}${row('Date', esc(dataEN(t.data)) || '—')}${row('Organizer', esc(t.responsavel) || '—')}
-        ${row('Category', esc(catL(t.categoria)) || '—')}${row('Participants', t.participantes != null ? fmt(t.participantes) : '—')}
+        ${row('Category', esc(catL(t.categoria)) || '—')}${row('Attendees', t.participantes != null ? fmt(t.participantes) : '—')}
       </div>
-      <div class="fobs${obsL(t.obs) ? '' : ' none'}"><small>${motivoTitulo}</small>${obsL(t.obs) ? esc(obsL(t.obs)) : 'No note recorded in the spreadsheet.'}</div>`;
+      <div class="fobs${obsL(t.obs) ? '' : ' none'}"><small>${motivoTitulo}</small>${obsL(t.obs) ? esc(obsL(t.obs)) : 'No note recorded.'}</div>`;
     el.classList.add('open');
     document.getElementById('fBack').onclick = () => el.classList.remove('open');
   }
@@ -713,9 +713,9 @@
   const comPart = T.filter(t => t.participantes > 0);
   const top = [...comPart].sort((a, b) => b.participantes - a.participantes)[0];
   const mMax = partMes.indexOf(Math.max(...partMes));
-  document.getElementById('partSub').textContent = `people across ${comPart.length} events with recorded participants`;
+  document.getElementById('partSub').textContent = `across ${comPart.length} events with recorded attendance`;
   document.getElementById('hlTop').textContent = top ? evL(top.evento) : '—';
-  document.getElementById('hlTopS').textContent = top ? `${fmt(top.participantes)} participants · ${MESES_L[top.mes - 1]}` : '';
+  document.getElementById('hlTopS').textContent = top ? `${fmt(top.participantes)} attendees · ${MESES_L[top.mes - 1]}` : '';
   document.getElementById('hlMes').textContent = MESES_L[mMax];
   document.getElementById('hlMesS').textContent = `${fmt(partMes[mMax])} attendees`;
   document.getElementById('hlMed').textContent = fmt(Math.round(K.part / Math.max(comPart.length, 1)));
@@ -727,9 +727,9 @@
     q = norm(q).trim();
     const rows = T.filter(t => !q || norm(t.evento).includes(q) || norm(evL(t.evento)).includes(q)).sort((a, b) => (b.participantes || 0) - (a.participantes || 0) || a.mes - b.mes);
     document.getElementById('bPart').textContent = fmt(sumP(rows));
-    document.getElementById('bInfo').textContent = `participants in ${rows.length} event${rows.length === 1 ? '' : 's'}${q ? '' : ' (all)'}`;
+    document.getElementById('bInfo').textContent = `attendees across ${rows.length} event${rows.length === 1 ? '' : 's'}${q ? '' : ' (all)'}`;
     document.getElementById('results').innerHTML = rows.map(t => `<div class="res">
-      <span class="ev" title="${esc(t.evento)}">${esc(evL(t.evento))}</span>
+      <span class="ev" title="${esc(evL(t.evento))}">${esc(evL(t.evento))}</span>
       <span class="m">${MESES_L[t.mes - 1]}</span>
       <span class="tag-s" style="background:${SC[t.situacao][0]};color:${SC[t.situacao][1]}">${sitL(t.situacao)}</span>
       <span class="q">${t.participantes != null ? fmt(t.participantes) : '—'}</span></div>`).join('')
@@ -752,7 +752,7 @@
     const g = T.filter(t => t.mes === i + 1), f = g.filter(t => t.situacao === 'Realizada');
     const ppl = [...new Set(f.map(t => t.responsavel))].map(r => ({ r, ev: f.filter(t => t.responsavel === r) })).sort((a, b) => b.ev.length - a.ev.length);
     return `<h5>${MESES_L[i]}</h5>
-      <div class="nums"><span><b>${g.length}</b>proposed</span><span><b style="color:#1f8a63">${f.length}</b>completed</span><span><b style="color:#c8553d">${g.filter(t => t.situacao === 'Cancelada').length}</b>cancelled</span></div>
+      <div class="nums"><span><b>${g.length}</b>planned</span><span><b style="color:#1f8a63">${f.length}</b>completed</span><span><b style="color:#c8553d">${g.filter(t => t.situacao === 'Cancelada').length}</b>cancelled</span></div>
       <div class="who"><div class="t">Organized by</div>${ppl.length ? ppl.map(p => `<div class="p"><b>${esc(p.r)}</b><span class="n">${p.ev.length}</span>
         <small>${p.ev.slice(0, 3).map(t => esc(evL(t.evento))).join(' · ')}${p.ev.length > 3 ? ` · +${p.ev.length - 3}` : ''}</small></div>`).join('') : '<div class="p"><small>No activities completed yet</small></div>'}</div>`;
   }
@@ -800,7 +800,7 @@
       const seg = (label, data, color) => ({ label, data, backgroundColor: color, hoverBackgroundColor: color, borderSkipped: false, borderRadius: 4, barPercentage: .74, categoryPercentage: .92 });
       charts.mes = new Chart(document.getElementById('chMes'), {
         type: 'bar',
-        data: { labels: MESES, datasets: [seg('Completed', real, '#3fc495'), seg('Cancelled', canc, '#ef7a62'), seg('Remaining', resto, 'rgba(159,178,204,.35)')] },
+        data: { labels: MESES, datasets: [seg('Completed', real, '#3fc495'), seg('Cancelled', canc, '#ef7a62'), seg('Open', resto, 'rgba(159,178,204,.35)')] },
         options: {
           indexAxis: 'y', responsive: false, maintainAspectRatio: false, devicePixelRatio: 2, locale: 'en-US', layout: { padding: { right: 6 } },
           interaction: { mode: 'index', intersect: false },
@@ -814,7 +814,7 @@
       });
     } else charts.mes = new Chart(document.getElementById('chMes'), {
       type: 'bar',
-      data: { labels: MESES, datasets: [barDs('Proposed', porMes(), '#9fb2cc'), barDs('Completed', porMes('Realizada'), '#3fc495'), barDs('Cancelled', porMes('Cancelada'), '#ef7a62')] },
+      data: { labels: MESES, datasets: [barDs('Planned', porMes(), '#9fb2cc'), barDs('Completed', porMes('Realizada'), '#3fc495'), barDs('Cancelled', porMes('Cancelada'), '#ef7a62')] },
       options: {
         responsive: false, maintainAspectRatio: false, devicePixelRatio: 2, locale: 'en-US',
         interaction: { mode: 'index', intersect: false },
@@ -878,7 +878,7 @@
           plugins: { legend: { display: false }, tooltip: { padding: 12, titleFont: { size: 14 }, bodyFont: { size: 13 }, footerFont: { size: 12, weight: 400 },
             callbacks: {
               label: c => ` Attendance: ${fmt(c.parsed.x)}`,
-              afterLabel: c => ` Year-to-date: ${fmt(cum[c.dataIndex])}`,
+              afterLabel: c => ` Cumulative: ${fmt(cum[c.dataIndex])}`,
               footer: items => { const ev = topEventos(items[0].dataIndex); return ev.length ? ['', 'Largest events:', ...ev.map(t => `• ${evL(t.evento)}: ${fmt(t.participantes)}`)] : []; }
             } } },
           scales: {
@@ -898,7 +898,7 @@
             backgroundColor: c => { const { ctx, chartArea } = c.chart; if (!chartArea) return '#2f6db5';
               const g = ctx.createLinearGradient(0, chartArea.bottom, 0, chartArea.top); g.addColorStop(0, 'rgba(47,109,181,.35)'); g.addColorStop(1, '#79b4f2'); return g; },
             hoverBackgroundColor: '#a8d0ff' },
-          { type: 'line', label: 'Year-to-date total', data: cum, yAxisID: 'y1', order: 1, borderColor: '#f2b84b', backgroundColor: '#f2b84b',
+          { type: 'line', label: 'Cumulative total', data: cum, yAxisID: 'y1', order: 1, borderColor: '#f2b84b', backgroundColor: '#f2b84b',
             borderWidth: M ? 2 : 3, tension: .35, pointRadius: M ? 2 : 4, pointHoverRadius: 7, pointBackgroundColor: '#071a30', pointBorderWidth: 3 }
         ]
       },
@@ -1011,11 +1011,11 @@
   // Textos de ajuda: "passe o mouse" no computador, "toque" no celular
   const helpTexts = [...document.querySelectorAll('.hint, .more-hint')].map(el => {
     const d = el.textContent;
-    const m = d.replace('Bars: monthly attendance · Line: year-to-date total', 'Tap a month to see the running total and largest events').replace('Hover over the bars', 'Tap the bars').replace('Click an activity', 'Tap an activity')
+    const m = d.replace('Bars: monthly attendance · Line: cumulative total', 'Tap a month to see the cumulative total and the largest events').replace('Hover over the bars for details', 'Tap the bars for details').replace('Click an activity', 'Tap an activity')
                .replace('Hover over a month', 'Tap a month')
-               .replace('hover ▸ details', 'tap ▸ details')
-               .replace(/^details$/, 'tap ▸ details')
-               .replace('Use the ← → arrow keys or the buttons below to navigate', 'Swipe sideways to change slides');
+               .replace('hover for details', 'tap for details')
+               .replace(/^details$/, 'tap for details')
+               .replace('Use the ← → keys or the buttons below to navigate', 'Swipe left or right to change slides');
     return { el, d, m };
   });
 
@@ -1066,10 +1066,10 @@
         if (i > 0) pdf.addPage([1600, 900], 'landscape');
         pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 1600, 900);
       }
-      pdf.save(`Activity-Calendar-${D.ano}-AV.pdf`);
+      pdf.save(`Activity-Calendar-${D.ano}.pdf`);
     } catch (err) {
       console.error(err);
-      alert('Could not generate the PDF. Please try again.');
+      alert('The PDF could not be created. Please try again.');
     } finally {
       document.body.classList.remove('exporting');
       fit();
